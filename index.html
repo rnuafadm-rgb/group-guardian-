@@ -9,7 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>Group Guardian · 0.51</title>
+<title>Group Guardian · 0.53</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#19263a;--line:#293950;--text:#edf4ff;--muted:#9aabc2;--accent:#54d6a0;--warn:#ffca70;--red:#ff7f89;--blue:#83bbff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#172943 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -26,13 +26,13 @@ nav{display:flex;gap:7px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}n
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">G</div><div><h1>Group Guardian</h1><div class="sub">Pendamping moderasi grup · Versi kumulatif 0.52</div></div></div>
- <div class="top-actions"><span class="pill green version">v0.52</span><button id="installBtn" class="small hidden">Pasang aplikasi</button><a id="waBtn" class="btn primary" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Hubungkan ke WA</a></div>
+ <div class="brand"><div class="logo">G</div><div><h1>Group Guardian</h1><div class="sub">Pendamping moderasi grup · Versi kumulatif 0.53</div></div></div>
+ <div class="top-actions"><span class="pill green version">v0.53</span><button id="installBtn" class="small hidden">Pasang aplikasi</button><a id="waBtn" class="btn primary" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Hubungkan ke WA</a></div>
 </header>
 <main class="wrap">
-<div class="notice"><b>Catatan integrasi:</b> Status grup tetap dicatat manual. Versi 0.51 dapat menyiapkan teguran dan hasil tinjauan untuk nomor anggota melalui WhatsApp. Pesan tidak terkirim otomatis: periksa penerima lalu tekan Kirim di WhatsApp.</div>
+<div class="notice"><b>Catatan integrasi:</b> Status grup tetap dicatat manual. Versi 0.53 menambahkan sesi wajib membalas: admin dapat mencatat pesan yang wajib dijawab, batas waktu, dan status setiap anggota. Pemeriksaan balasan tetap dilakukan manual di WhatsApp; tidak ada pembacaan chat atau pengeluaran anggota otomatis.</div>
 <nav aria-label="Menu utama">
- <button class="active" data-tab="dashboard">Ringkasan</button><button data-tab="groups">Grup</button><button data-tab="members">Anggota</button><button data-tab="approvals">Tinjauan admin</button><button data-tab="history">Riwayat</button><button data-tab="settings">Cadangan & versi</button>
+ <button class="active" data-tab="dashboard">Ringkasan</button><button data-tab="groups">Grup</button><button data-tab="members">Anggota</button><button data-tab="sessions">Sesi balasan</button><button data-tab="approvals">Tinjauan admin</button><button data-tab="history">Riwayat</button><button data-tab="settings">Cadangan & versi</button>
 </nav>
 <section id="dashboard" class="tab">
  <div class="grid">
@@ -70,6 +70,17 @@ nav{display:flex;gap:7px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}n
   <div id="memberList"></div>
  </div>
 </section>
+<section id="sessions" class="tab hidden">
+ <div class="panel"><h2>Buat kewajiban membalas</h2>
+  <p class="muted tiny">Buat satu sesi untuk setiap pesan admin yang wajib dijawab. Semua anggota yang tercatat di grup akan masuk daftar pemeriksaan. Group Guardian tidak membaca chat WhatsApp; admin menandai balasan setelah memeriksanya langsung di grup.</p>
+  <form id="sessionForm">
+   <div class="formrow"><div class="field"><label for="sessionGroup">Grup</label><select id="sessionGroup" required></select></div><div class="field"><label for="sessionDeadline">Batas waktu balasan (opsional)</label><input id="sessionDeadline" type="datetime-local"></div></div>
+   <div class="field"><label for="sessionMessage">Pesan admin yang wajib dibalas</label><textarea id="sessionMessage" required maxlength="500" placeholder="Tulis atau ringkas pesan admin yang wajib dijawab..."></textarea></div>
+   <div class="row" style="margin-top:12px"><button class="primary" type="submit">Mulai sesi balasan</button></div>
+  </form>
+ </div>
+ <div class="panel section-gap"><div class="row between"><h2>Pemeriksaan balasan</h2><span class="muted tiny">Pencatatan manual admin</span></div><div id="sessionList"></div></div>
+</section>
 <section id="approvals" class="tab hidden">
  <div class="panel"><h2>Menunggu keputusan admin</h2><div id="pendingList"></div></div>
  <div class="panel section-gap"><h2>Catatan yang sudah ditinjau</h2><div id="denyList"></div><p class="muted tiny" style="margin-bottom:0">Persetujuan hanya memperbarui catatan internal Group Guardian. Tindakan pada anggota di WhatsApp tetap harus dilakukan admin langsung di WhatsApp.</p></div>
@@ -86,7 +97,7 @@ nav{display:flex;gap:7px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}n
    <div><b>0.11–0.20 · Data anggota</b>Tambah anggota, status aktivitas, catatan admin, pencarian dan filter.</div>
    <div><b>0.21–0.30 · Moderasi</b>Catatan anggota keluar, teguran, pengajuan tinjauan dan keputusan admin.</div>
    <div><b>0.31–0.40 · Audit</b>Daftar pantau internal, riwayat perubahan, ringkasan jumlah, konfirmasi tindakan.</div>
-   <div><b>0.41–0.50 · Penggunaan</b>Simpan otomatis lokal, ekspor/impor JSON, tampilan mobile, pemasangan PWA dan mode offline.</div><div><b>0.52 · Kontak dan pesan WhatsApp</b>Nomor kontak opsional, pesan teguran dan hasil tinjauan siap dibuka di chat untuk dikirim manual oleh admin.</div>
+   <div><b>0.41–0.50 · Penggunaan</b>Simpan otomatis lokal, ekspor/impor JSON, tampilan mobile, pemasangan PWA dan mode offline.</div><div><b>0.52 · Kontak dan pesan WhatsApp</b>Nomor kontak opsional, pesan teguran dan hasil tinjauan siap dibuka di chat untuk dikirim manual oleh admin.</div><div><b>0.53 · Sesi wajib membalas</b>Catat pesan admin, batas waktu, daftar anggota yang wajib menjawab, status balasan, pengingat WhatsApp, dan pengajuan tinjauan untuk anggota yang belum membalas.</div>
   </div>
  </div>
  <div class="panel danger-zone section-gap"><h2>Hapus data di perangkat ini</h2><p class="muted tiny">Tindakan ini menghapus catatan Group Guardian dari browser saat ini. Ekspor cadangan terlebih dahulu. Ini tidak menghapus pesan atau anggota di WhatsApp.</p><button class="danger" id="clearAll">Hapus semua catatan lokal</button></div>
@@ -103,7 +114,7 @@ nav{display:flex;gap:7px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}n
 <script>
 'use strict';
 const KEY='groupGuardian_v050';
-const blank=()=>({groups:[],members:[],deny:[],history:[]});
+const blank=()=>({groups:[],members:[],deny:[],history:[],sessions:[]});
 const $=id=>document.getElementById(id);
 let db=blank(),toastTimer=null,installPrompt=null;
 function normalize(raw){
@@ -112,7 +123,8 @@ function normalize(raw){
   groups:Array.isArray(x.groups)?x.groups.filter(g=>g&&typeof g==='object').map(g=>({id:String(g.id||makeId()),name:String(g.name||'Grup tanpa nama').slice(0,70),note:String(g.note||'').slice(0,140),inviteUrl:validInvite(g.inviteUrl||g.link||'')?(g.inviteUrl||g.link):'',monitor:g.monitor!==false,createdAt:g.createdAt||new Date().toISOString()})):[],
   members:Array.isArray(x.members)?x.members.filter(m=>m&&typeof m==='object').map(m=>({id:String(m.id||makeId()),group:String(m.group||m.groupId||''),name:String(m.name||'Tanpa nama').slice(0,70),phone:String(m.phone||'').replace(/[^0-9]/g,'').slice(0,20),status:['Aktif','Belum merespons','Hanya membaca','Keluar'].includes(m.status)?m.status:'Aktif',note:String(m.note||'').slice(0,160),warnings:Array.isArray(m.warnings)?m.warnings:Number(m.warnings||0),createdAt:m.createdAt||new Date().toISOString(),updatedAt:m.updatedAt||new Date().toISOString()})):[],
   deny:Array.isArray(x.deny)?x.deny.filter(d=>d&&typeof d==='object').map(d=>({...d,id:String(d.id||makeId()),state:['Menunggu persetujuan','Disetujui','Ditolak'].includes(d.state)?d.state:'Menunggu persetujuan'})):[],
-  history:Array.isArray(x.history)?x.history.slice(0,500).filter(h=>h&&typeof h==='object').map(h=>({text:String(h.text||'Aktivitas'),at:String(h.at||new Date().toLocaleString('id-ID'))})): []
+  history:Array.isArray(x.history)?x.history.slice(0,500).filter(h=>h&&typeof h==='object').map(h=>({text:String(h.text||'Aktivitas'),at:String(h.at||new Date().toLocaleString('id-ID'))})): [],
+  sessions:Array.isArray(x.sessions)?x.sessions.filter(v=>v&&typeof v==='object').map(v=>({id:String(v.id||makeId()),group:String(v.group||''),message:String(v.message||'').slice(0,500),deadline:String(v.deadline||''),createdAt:String(v.createdAt||new Date().toISOString()),closed:!!v.closed,members:Array.isArray(v.members)?v.members.filter(m=>m&&typeof m==='object').map(m=>({id:String(m.id||makeId()),name:String(m.name||'Anggota'),phone:String(m.phone||'').replace(/[^0-9]/g,'').slice(0,20),status:['Sudah membalas','Dikecualikan'].includes(m.status)?m.status:'Belum membalas'})):[]})):[]
  };
 }
 function makeId(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
@@ -126,6 +138,25 @@ function pill(status){const cls=status==='Aktif'?'green':status==='Keluar'?'red'
 function goTab(tab){document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden',s.id!==tab));if(tab==='members'&&db.groups.length===0)showToast('Tambahkan grup terlebih dahulu.')}
 document.querySelectorAll('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gotab]');if(b)goTab(b.dataset.gotab)});
+
+function renderSessions(){
+ const groupOptions=db.groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('');
+ const old=$('sessionGroup').value;
+ $('sessionGroup').innerHTML=groupOptions||'<option value="">Tambahkan grup dahulu</option>';
+ if(db.groups.some(g=>g.id===old))$('sessionGroup').value=old;
+ const host=$('sessionList');
+ if(!db.sessions.length){host.innerHTML='<div class="empty">Belum ada sesi. Buat sesi setelah admin mengirim pesan yang wajib dibalas.</div>';return}
+ host.innerHTML=db.sessions.slice().reverse().map(session=>{
+  const total=session.members.length,answered=session.members.filter(m=>m.status==='Sudah membalas').length,excused=session.members.filter(m=>m.status==='Dikecualikan').length,pending=total-answered-excused;
+  const expired=session.deadline&&!session.closed&&new Date(session.deadline).getTime()<Date.now();
+  const members=session.members.map(m=>{
+   const status=m.status==='Sudah membalas'?'green':m.status==='Dikecualikan'?'blue':'warn';
+   return '<div class="item"><div class="item-main"><b>'+esc(m.name)+'</b> <span class="pill '+status+'">'+esc(m.status)+'</span></div><div class="actions">'+(session.closed?'':'<button class="small" data-session-mark="responded" data-session-id="'+esc(session.id)+'" data-session-member="'+esc(m.id)+'">Tandai membalas</button><button class="small" data-session-mark="excused" data-session-id="'+esc(session.id)+'" data-session-member="'+esc(m.id)+'">Beri pengecualian</button>')+(m.phone&&!session.closed?'<button class="small" data-session-remind="'+esc(session.id)+'" data-session-member="'+esc(m.id)+'">Ingatkan via WA</button>':'')+(m.status==='Belum membalas'&&!session.closed?'<button class="small danger" data-session-review="'+esc(session.id)+'" data-session-member="'+esc(m.id)+'">Ajukan tinjauan</button>':'')+'</div></div>';
+  }).join('');
+  return '<div class="item"><div class="item-main"><b>'+esc(groupName(session.group))+'</b> '+(session.closed?'<span class="pill">Ditutup</span>':expired?'<span class="pill red">Lewat batas waktu</span>':'<span class="pill green">Berjalan</span>')+'<div class="muted tiny">Dibuat: '+esc(new Date(session.createdAt).toLocaleString('id-ID'))+(session.deadline?' · Batas: '+esc(new Date(session.deadline).toLocaleString('id-ID')):'')+'</div><div class="muted tiny">Pesan wajib dibalas: '+esc(session.message)+'</div><div class="tiny" style="margin-top:6px"><b>'+answered+'</b> membalas · <b>'+pending+'</b> belum membalas · <b>'+excused+'</b> pengecualian dari '+total+' anggota</div></div><div class="actions">'+(session.closed?'':'<button class="small" data-session-close="'+esc(session.id)+'">Tutup sesi</button>')+'</div></div><div style="padding-left:8px">'+(members||'<div class="empty">Tidak ada anggota tercatat saat sesi dibuat.</div>')+'</div>';
+ }).join('');
+}
+
 function requestReview(m,reason){const pending=db.deny.find(d=>d.memberId===m.id&&d.state==='Menunggu persetujuan');if(pending)return false;db.deny.unshift({id:makeId(),memberId:m.id,groupId:m.group,name:m.name,reason,state:'Menunggu persetujuan',at:new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})});log('Pengajuan tinjauan dibuat untuk '+m.name);return true}
 function sendWhatsApp(member,message){const phone=String(member.phone||'').replace(/[^0-9]/g,'');if(!phone){showToast('Isi nomor WhatsApp anggota dahulu dengan kode negara, contoh 62812xxxxxxx.');return}if(phone.length<8){showToast('Nomor WhatsApp belum lengkap.');return}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');showToast('WhatsApp dibuka dengan pesan siap kirim. Periksa lalu tekan Kirim di WhatsApp.')}
 function render(){
@@ -154,9 +185,22 @@ function render(){
  const reviewed=db.deny.filter(d=>d.state!=='Menunggu persetujuan');
  $('denyList').innerHTML=reviewed.length?reviewed.map(d=>'<div class="item"><div class="item-main"><b>'+esc(d.name)+'</b> '+pill(d.state)+'<div class="muted tiny">'+esc(groupName(d.groupId))+' · '+esc(d.reason)+'</div></div><button class="small" data-send-result="'+esc(d.id)+'">Kirim hasil WA</button><button class="small" data-reopen="'+esc(d.id)+'">Buka kembali</button></div>').join(''):'<div class="empty">Belum ada keputusan admin.</div>';
  $('historyList').innerHTML=db.history.length?db.history.map(h=>'<div class="item"><div class="item-main">'+esc(h.text)+'</div><small class="muted">'+esc(h.at)+'</small></div>').join(''):'<div class="empty">Riwayat masih kosong.</div>';
+ renderSessions();
 }
 $('groupForm').addEventListener('submit',e=>{e.preventDefault();const name=$('groupName').value.trim(),invite=$('groupInvite').value.trim();if(!name)return;if(invite&&!validInvite(invite)){showToast('Tautan harus berupa tautan undangan https://chat.whatsapp.com/ yang valid.');return}const g={id:makeId(),name,note:$('groupNote').value.trim(),inviteUrl:invite,monitor:$('groupMonitor').checked,createdAt:new Date().toISOString()};db.groups.push(g);log('Grup ditambahkan: '+name);e.target.reset();$('groupMonitor').checked=true;save();showToast('Grup berhasil disimpan.')});
 $('memberForm').addEventListener('submit',e=>{e.preventDefault();if(!db.groups.length){showToast('Tambahkan grup terlebih dahulu.');goTab('groups');return}const phone=$('memberPhone').value.replace(/[^0-9]/g,'').slice(0,20);if(phone&&(!/^62[0-9]{7,18}$/.test(phone)||!$('memberConsent').checked)){showToast('Nomor harus memakai kode 62 dan anggota harus memberi izin.');return}const m={id:makeId(),group:$('memberGroup').value,name:$('memberName').value.trim(),phone,status:$('memberStatus').value,note:$('memberNote').value.trim(),warnings:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};if(!m.name||!m.group)return;db.members.push(m);log('Anggota dicatat: '+m.name+' · '+m.status);if(m.status!=='Aktif')requestReview(m,'Status awal: '+m.status);e.target.reset();save();showToast('Anggota berhasil dicatat.')});
+
+$('sessionForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const group=$('sessionGroup').value,message=$('sessionMessage').value.trim(),deadline=$('sessionDeadline').value;
+ if(!group||!message){showToast('Pilih grup dan isi pesan yang wajib dibalas.');return}
+ const members=db.members.filter(m=>m.group===group);
+ if(!members.length){showToast('Belum ada anggota tercatat pada grup ini. Tambahkan anggota dahulu.');goTab('members');return}
+ if(deadline&&Number.isNaN(new Date(deadline).getTime())){showToast('Batas waktu tidak valid.');return}
+ const session={id:makeId(),group,message,deadline,createdAt:new Date().toISOString(),closed:false,members:members.map(m=>({id:m.id,name:m.name,phone:m.phone||'',status:'Belum membalas'}))};
+ db.sessions.push(session);log('Sesi wajib membalas dimulai untuk '+groupName(group)+' ('+members.length+' anggota)');e.target.reset();save();showToast('Sesi dibuat. Periksa balasan anggota secara manual di WhatsApp.');
+});
+
 $('memberSearch').addEventListener('input',render);$('filterGroup').addEventListener('change',render);$('filterStatus').addEventListener('change',render);
 document.addEventListener('change',e=>{const el=e.target.closest('[data-status]');if(!el)return;const m=db.members.find(x=>x.id===el.dataset.status);if(!m)return;const old=m.status;m.status=el.value;m.updatedAt=new Date().toISOString();log('Status '+m.name+' diubah: '+old+' → '+m.status);if(m.status!=='Aktif')requestReview(m,'Status dicatat admin: '+m.status);save();showToast('Status anggota diperbarui.')});
 document.addEventListener('click',e=>{
@@ -174,13 +218,34 @@ document.addEventListener('click',e=>{
  if(b.dataset.reopen){const d=db.deny.find(x=>x.id===b.dataset.reopen);if(d){d.state='Menunggu persetujuan';log('Catatan tinjauan dibuka kembali: '+d.name);save()}}
 });
 $('waBtn').addEventListener('click',()=>$('waModal').classList.remove('hidden'));$('closeWa').addEventListener('click',()=>$('waModal').classList.add('hidden'));$('waModal').addEventListener('click',e=>{if(e.target===$('waModal'))$('waModal').classList.add('hidden')});
-$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'Group Guardian',version:'0.50',exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='group-guardian-cadangan-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('Cadangan JSON dibuat.')});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'Group Guardian',version:'0.53',exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='group-guardian-cadangan-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('Cadangan JSON dibuat.')});
 $('importBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error('Ukuran file maksimal 5 MB.');const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.groups)||!Array.isArray(parsed.members)||!Array.isArray(parsed.history))throw Error('Format cadangan tidak dikenali.');if(!confirm('Impor akan mengganti data yang tersimpan di browser ini. Lanjutkan?'))return;db=normalize(parsed);log('Cadangan data berhasil diimpor');save();showToast('Data cadangan berhasil dipulihkan.')}catch(err){showToast(err.message||'File cadangan tidak valid.')}finally{e.target.value=''}});
 $('clearHistory').addEventListener('click',()=>{if(confirm('Hapus seluruh riwayat aktivitas?')){db.history=[];save();showToast('Riwayat dihapus.')}});
 $('clearAll').addEventListener('click',()=>{if(confirm('Yakin menghapus semua grup, anggota, daftar tinjauan, dan riwayat dari browser ini? Ekspor cadangan dahulu.')){db=blank();save();showToast('Semua catatan lokal telah dihapus.')}});
 try{const raw=localStorage.getItem(KEY);if(raw)db=normalize(JSON.parse(raw));$('storageStatus').textContent='Data lokal dimuat.';$('appStatus').textContent='Penyimpanan lokal aktif · versi 0.50'}catch(e){db=blank();$('appStatus').textContent='Data lokal tidak dapat dibaca; mulai dengan catatan kosong.'}
 render();
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sessionMark){
+  const session=db.sessions.find(s=>s.id===b.dataset.sessionId),member=session&&session.members.find(m=>m.id===b.dataset.sessionMember);
+  if(session&&!session.closed&&member){member.status=b.dataset.sessionMark==='responded'?'Sudah membalas':'Dikecualikan';log(member.name+' ditandai '+member.status+' pada sesi balasan');save();showToast('Status balasan diperbarui.')}
+ }
+ if(b.dataset.sessionClose){
+  const session=db.sessions.find(s=>s.id===b.dataset.sessionClose);
+  if(session&&!session.closed&&confirm('Tutup sesi ini? Status balasan yang belum selesai tetap tersimpan.')){session.closed=true;log('Sesi balasan ditutup untuk '+groupName(session.group));save()}
+ }
+ if(b.dataset.sessionReview){
+  const session=db.sessions.find(s=>s.id===b.dataset.sessionReview),member=session&&session.members.find(m=>m.id===b.dataset.sessionMember),record=member&&db.members.find(m=>m.id===member.id);
+  if(session&&member&&record){const made=requestReview(record,'Belum membalas pesan admin pada sesi: '+session.message);save();showToast(made?'Anggota diajukan ke tinjauan admin.':'Sudah ada pengajuan tinjauan yang menunggu.')}
+ }
+ if(b.dataset.sessionRemind){
+  const session=db.sessions.find(s=>s.id===b.dataset.sessionRemind),member=session&&session.members.find(m=>m.id===b.dataset.sessionMember);
+  if(session&&member&&member.status==='Belum membalas')sendWhatsApp(member,'Pengingat admin grup '+groupName(session.group)+': Anda belum tercatat membalas pesan admin berikut. Mohon balas langsung di grup WhatsApp.\n\nPesan admin: '+session.message);
+ }
+});
+
 if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>$('appStatus').textContent='Siap digunakan · mode offline tersedia setelah halaman dimuat').catch(()=>$('appStatus').textContent='Online · mode offline belum aktif')}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});
 $('installBtn').addEventListener('click',async()=>{if(!installPrompt){showToast('Gunakan menu browser lalu pilih Tambahkan ke layar utama.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
