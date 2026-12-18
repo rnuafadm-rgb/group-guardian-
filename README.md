@@ -1,35 +1,37 @@
 # Group Guardian
 
-**Versi antarmuka: 0.50**
-
-Dashboard web untuk pencatatan grup, anggota, status aktivitas, teguran, daftar pantau internal, persetujuan admin, dan riwayat.
+**Rilis kumulatif: 0.50** — aplikasi web pendamping admin grup WhatsApp, dengan pencatatan dan peninjauan yang dilakukan manual.
 
 ## Fitur yang tersedia
-- Membuat beberapa catatan grup dan mengaktifkan / menghentikan pantauan manual per grup.
-- Mencatat anggota untuk setiap grup.
-- Menandai status anggota: Aktif, Belum merespons, Hanya membaca, atau Keluar.
-- Mencatat teguran dan riwayat perubahan.
-- Membuat pengajuan tinjauan otomatis saat status anggota bukan Aktif.
-- Menyetujui atau menolak pengajuan ke daftar pantau internal.
-- Ekspor dan impor cadangan JSON.
+- Dashboard ringkasan grup, pantauan manual, anggota yang perlu ditinjau, dan keputusan admin.
+- Mengelola beberapa catatan grup, catatan grup, status pantauan, dan tautan undangan WhatsApp opsional.
+- Mencatat anggota berdasarkan nama tampilan tanpa mewajibkan nomor telepon.
+- Status manual: Aktif, Belum merespons, Hanya membaca, dan Keluar.
+- Mencatat teguran, meminta tinjauan, menyetujui/menolak catatan, serta membuka kembali pengajuan.
+- Pencarian, filter grup/status, dan riwayat aktivitas.
+- Simpan otomatis di browser, ekspor/impor cadangan JSON.
+- Tampilan responsif untuk ponsel dan dukungan PWA/offline setelah halaman termuat.
 
-## Batasan penting
-Aplikasi ini **belum terhubung ke WhatsApp**. Tombol "Hubungkan ke WA" hanya menampilkan keterangan integrasi. Aplikasi web pihak ketiga biasa tidak memiliki akses resmi ke grup WhatsApp pribadi untuk membaca anggota, tanda baca, atau mendeteksi anggota yang keluar secara otomatis. Jangan meminta atau memasukkan OTP, PIN, maupun QR WhatsApp ke aplikasi ini.
+## Batasan integrasi WhatsApp
+Aplikasi ini **tidak terhubung ke sesi WhatsApp**. Tombol “Hubungkan ke WA” membuka penjelasan, lalu tautan “Buka WhatsApp” hanya membuka WhatsApp. Aplikasi web ini tidak membaca isi pesan, tanda baca, daftar anggota, siapa yang keluar, atau siapa yang membaca pesan secara otomatis. Tidak ada QR pairing, OTP, atau PIN yang diminta.
 
-Status respons, anggota keluar, dan teguran harus dicatat oleh admin berdasarkan pengamatan. Persetujuan hanya mengubah daftar pantau internal aplikasi; tidak mengeluarkan atau memblokir anggota di WhatsApp.
+Status anggota, anggota keluar, dan teguran harus dicatat admin berdasarkan pengamatan. “Setujui catatan” hanya menyimpan keputusan internal di Group Guardian; aplikasi tidak memblokir atau mengeluarkan anggota dari WhatsApp. Gunakan catatan secukupnya dan jangan menyimpan informasi pribadi sensitif.
 
-Data disimpan di `localStorage` browser pada perangkat yang sedang dipakai. Tidak ada server, akun admin, autentikasi, sinkronisasi antarpengguna, atau penyimpanan cloud. Siapa pun yang membuka browser/perangkat yang sama dapat mengubah data. Jangan mencatat nomor telepon, informasi rahasia, atau data pribadi sensitif.
+## Penyimpanan dan privasi
+Semua data disimpan di penyimpanan lokal browser pada perangkat yang sedang digunakan. Tidak ada server, akun/admin login, sinkronisasi cloud, atau berbagi data antarperangkat. Orang lain yang dapat membuka browser/perangkat yang sama bisa mengubah data. Ekspor cadangan secara berkala. Menghapus data browser dapat menghapus catatan aplikasi.
 
-## Mengaktifkan situs GitHub Pages
-1. Buka tab **Settings** pada repository.
-2. Pilih **Pages**.
-3. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
-4. Buka tab **Actions** dan periksa workflow **Deploy Group Guardian to GitHub Pages**.
-5. Setelah deployment berhasil, tautan situs akan tampil di pengaturan **Pages**.
+## Memasang pada Android
+1. Buka situs Group Guardian melalui alamat HTTPS GitHub Pages.
+2. Tunggu halaman selesai dimuat setidaknya sekali agar cache offline terisi.
+3. Buka menu Chrome (⋮), lalu pilih **Tambahkan ke layar utama** atau **Instal aplikasi** jika tersedia.
+4. Setelah terpasang, aplikasi dapat dibuka dari layar utama. Fitur offline bergantung pada keberhasilan cache halaman sebelumnya.
 
-Workflow otomatis mencoba menerbitkan situs setiap ada perubahan pada cabang `main`. GitHub Pages harus diaktifkan untuk repository terlebih dahulu.
+## GitHub Pages
+Pada pengaturan repository: Settings → Pages → Build and deployment → Source: **GitHub Actions**. Workflow di folder .github/workflows akan menerbitkan situs saat ada perubahan pada branch main.
 
-## Struktur
-- `index.html` — aplikasi web.
-- `.github/workflows/pages.yml` — deployment GitHub Pages.
-- `.nojekyll` — menonaktifkan pemrosesan Jekyll untuk situs statis.
+## File utama
+- index.html — aplikasi.
+- manifest.webmanifest — metadata aplikasi web yang dapat dipasang.
+- sw.js — cache dasar untuk penggunaan offline.
+- icon.svg — ikon aplikasi.
+- .github/workflows/pages.yml — deployment GitHub Pages.
