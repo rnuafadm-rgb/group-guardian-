@@ -1,0 +1,12 @@
+{
+  "name": "Group Guardian",
+  "short_name": "Guardian",
+  "description": "Pencatatan dan tinjauan manual aktivitas grup.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
